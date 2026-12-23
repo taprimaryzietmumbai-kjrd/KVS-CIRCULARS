@@ -1,34 +1,37 @@
 # KVS Circulars — ZIET Mumbai
 
-A public, read-only circular discovery portal hosted entirely on GitHub Pages.
+A public, read-only circular discovery portal hosted on GitHub Pages. Circular records are read from the designated Google Sheets CSV export; the website itself is hosted on GitHub Pages.
 
-## How it works
+## Data source
 
-- The website is `index.html`.
-- Circular records are maintained in `data/circulars.csv`.
-- PDF circulars can be stored in the repository under `circulars/`.
-- The portal reads the CSV register directly from this repository.
-- Circulars are automatically grouped into subject-wise sections using keyword classification.
-- Visitors can search, filter by category/year, open circular PDFs and print the register.
+The portal currently reads the first worksheet (gid=0) from the shared KVS circular register:
+https://docs.google.com/spreadsheets/d/1G7Cxnuz28rDpXmOMxAqUDXu-JxmlQXrHIc1k0W-60Z4/edit
 
-## Add a circular
+For the website to read the sheet, its data must be accessible as CSV to public visitors. Set **Share → General access → Anyone with the link → Viewer**, or publish the relevant worksheet using **File → Share → Publish to web → Comma-separated values (.csv)**. Avoid publishing confidential or personal information. If the sheet has multiple tabs, the portal currently reads the first tab (gid=0).
 
-1. Open `data/circulars.csv` in this repository.
-2. Choose the pencil (Edit this file) option.
-3. Add one new row beneath the header, keeping the same column order:
-   `Date,Circular No,Subject,Category,Issuing Authority,Summary,Document URL,Deadline,Priority`
-4. If the PDF is to be stored here, upload it to the `circulars/` folder and use its public GitHub Pages URL in the Document URL column. For example:
-   `https://taprimaryzietmumbai-kjrd.github.io/KVS-CIRCULARS/circulars/example.pdf`
-5. Commit the changes. The portal will show the updated record after the site refreshes.
+## Expected column headings
 
-Use ISO dates such as `2026-12-23`. For fields containing commas, enclose the value in double quotes. Category may be left blank; the portal will classify the circular from its subject and summary. The public portal is read-only; repository write access is required to add or change records.
+The portal recognizes these headings (common alternatives are also supported):
+- Date
+- Circular No
+- Subject
+- Category (optional; the portal can classify automatically)
+- Issuing Authority
+- Summary
+- Document URL
+- Deadline
+- Priority
 
-## Publish with GitHub Pages
+Category can be left blank; keyword classification groups circulars into subject-wise sections. The actual sheet headings should be checked against these fields during the first live test.
 
-In repository **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save.
+## PDFs
 
-Expected website URL: https://taprimaryzietmumbai-kjrd.github.io/KVS-CIRCULARS/
+PDF links can be added in the **Document URL** column. The PDFs may be stored in a public GitHub repository folder such as `circulars/`, or at another publicly accessible official URL. Only link documents approved for public access.
 
-## Important
+## Website
 
-This is a public portal. Do not upload confidential, personal, restricted or non-public circulars. GitHub repository and Pages file-size limits apply; keep PDFs reasonably sized.
+GitHub Pages URL: https://taprimaryzietmumbai-kjrd.github.io/KVS-CIRCULARS/
+
+## GitHub-only alternative
+
+The repository contains `data/circulars.csv` as an optional local register template and `circulars/` for PDF storage. The current portal source is the Google Sheets CSV export configured in `index.html`.
