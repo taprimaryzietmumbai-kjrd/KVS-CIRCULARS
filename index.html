@@ -24,7 +24,7 @@ function norm(s){return String(s||'').trim().toLowerCase().replace(/[^a-z0-9]/g,
 const CATEGORIES=['Welfare & Leave','Medical','Training','Establishment & Recruitment','Transfers & Postings','Finance & Accounts','Academic & Examinations','Admissions','Administration & General','Infrastructure & Procurement','Sports & Cultural','ICT & Digital','Other'];
 function classify(r){const s=[r.title,r.number,r.summary,r.issuer].join(' ').toLowerCase();
 const rules=[
-['Medical',/\\b(medical reimbursement|medical claim|medical treatment|medical facility|medical facilities|hospital|cghs|health insurance|medical attendance|medical bill|medical board|medical certificate|medical advance)\\b/],
+['Medical',/\b(medical reimbursement|medical claim|medical treatment|medical facility|medical facilities|hospital|cghs|health insurance|medical attendance|medical bill|medical board|medical certificate|medical advance)\b/],
 ['Welfare & Leave',/\b(leave|earned leave|casual leave|medical leave|child care leave|maternity|paternity|gratuity|pension|welfare|cg[e]?gis|gpf|nps|ups|retirement|family pension|holiday|vacation)\b/],
 ['Training',/\b(training|workshop|orientation|induction|capacity building|in.?service|cpd|teacher development|resource person|webinar|seminar|course|internship)\b/],
 ['Establishment & Recruitment',/\b(recruitment|appointment|promotion|seniority|probation|confirmation|service book|disciplinary|conduct rules|vacancy|deputation|macp|dpc|reservation roster)\b/],
